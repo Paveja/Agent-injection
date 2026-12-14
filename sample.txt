@@ -1,0 +1,22 @@
+Cart Workspace Sample
+======================
+
+This sample order contains three products:
+
+- Canvas Weekender — $128.00 × 1
+- Everyday Tee — $32.00 × 2
+- Ceramic Travel Mug — $24.00 × 1
+
+The cart workspace supports:
+- Creating cart items
+- Viewing the current cart
+- Editing product details
+- Deleting cart items
+- Searching products
+- Reviewing live order totals
+
+Run the web app with:
+
+    python -m app.server
+
+The sample data is stored in memory for the current server session.

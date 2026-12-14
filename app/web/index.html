@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cart workspace</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">cw</span><span>cart workspace</span></div>
+      <span class="status"><span class="status-dot"></span>Local workspace</span>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">Order builder / 04</p>
+        <h1>Shape the perfect cart.</h1>
+        <p class="lede">Keep your order items tidy, adjust quantities, and see the running total at a glance.</p>
+      </div>
+      <button class="primary-button" id="new-item" type="button"><span>＋</span> Add item</button>
+    </section>
+
+    <section class="summary-grid" aria-label="Order summary">
+      <article class="summary-card accent"><span class="summary-label">Order total</span><strong id="total">$0.00</strong><span class="summary-note">Before discounts</span></article>
+      <article class="summary-card"><span class="summary-label">Items in cart</span><strong id="item-count">0</strong><span class="summary-note">Across all products</span></article>
+      <article class="summary-card"><span class="summary-label">Unique products</span><strong id="unique-count">0</strong><span class="summary-note">Active line items</span></article>
+    </section>
+
+    <section class="workspace-card">
+      <div class="section-heading"><div><p class="eyebrow">Inventory</p><h2>Cart items <span id="item-badge">0</span></h2></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search items" aria-label="Search items"></label></div>
+      <div id="notice" class="notice" role="status" aria-live="polite"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Product</th><th>Unit price</th><th>Quantity</th><th>Line total</th><th><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody id="item-list"></tbody>
+        </table>
+      </div>
+      <div id="empty-state" class="empty-state" hidden><div class="empty-icon">＋</div><h3>No items yet</h3><p>Add your first product to start building this order.</p><button class="secondary-button" type="button" id="empty-add">Add an item</button></div>
+    </section>
+
+    <footer><span>Cart workspace</span><span>Changes are kept for this session</span></footer>
+  </main>
+
+  <dialog id="item-dialog">
+    <form method="dialog" id="item-form" class="dialog-card">
+      <div class="dialog-heading"><div><p class="eyebrow">Cart item</p><h2 id="dialog-title">Add item</h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div>
+      <label>Product name<input name="name" required maxlength="80" autocomplete="off"></label>
+      <div class="form-row"><label>Unit price<input name="price" type="number" min="0" step="0.01" required></label><label>Quantity<input name="qty" type="number" min="1" step="1" required></label></div>
+      <p class="form-error" id="form-error" role="alert"></p>
+      <div class="dialog-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="save-item" value="default">Save item</button></div>
+    </form>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
